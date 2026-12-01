@@ -11,10 +11,10 @@
   /* Two tempos (Story 1). Slow = years, Sudden = hours, Ground = the Southwest. */
   --slow: #2d5a46;          /* 6.9:1 on paper: safe for text */
   --ground: #9c4426;        /* terracotta, 5.6:1 on paper: safe for small text */
-  --sudden: #c8f53c;        /* neon lime, 1.1:1 on paper: NEVER text, only fills behind ink */
-  /* How "sudden" is drawn behind ink text. Lime = hard highlighter stroke. */
-  --sudden-mark: linear-gradient(transparent 58%, var(--sudden) 58%, var(--sudden) 92%, transparent 92%);
-  --sudden-halo: none;
+  --sudden: #b9f04f;        /* soft neon, ~1.1:1 on paper: NEVER text, only fills behind ink */
+  /* How "sudden" is drawn behind ink text. Glow = a blurred halo, no hard edge. */
+  --sudden-mark: radial-gradient(closest-side, rgb(185 240 79 / 0.85), rgb(185 240 79 / 0.35) 60%, rgb(185 240 79 / 0));
+  --sudden-halo: 0 0 16px 2px rgb(185 240 79 / 0.7);
   --accent: var(--slow);
   --serif: var(--font-serif), Georgia, 'Times New Roman', serif;
   --mono: var(--font-mono), ui-monospace, Menlo, monospace;
@@ -174,7 +174,7 @@ a:hover { color: var(--accent); }
 .sudden, .display em {
   background-image: var(--sudden-mark);
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
-  padding: 0 0.08em; text-shadow: var(--sudden-text-halo, none);
+  padding: 0.05em 0.25em; margin-inline: -0.17em; text-shadow: var(--sudden-text-halo, none);
 }
 /* Live links (external, ↗) light up in the sudden color. */
 .links a[href^="http"]:hover, .links a[href^="http"]:focus-visible {
