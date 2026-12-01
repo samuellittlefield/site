@@ -180,3 +180,20 @@ a:hover { color: var(--accent); }
 .links a[href^="http"]:hover, .links a[href^="http"]:focus-visible {
   color: var(--ink); background-image: var(--sudden-mark); text-decoration: none;
 }
+
+/* Metronome rules (Story 2): a hairline with terracotta ticks hanging below it.
+   Tick spacing follows the project's tempo; every fourth tick is a downbeat. */
+[data-tempo="slow"] { --tick: 48px; }
+[data-tempo="steady"] { --tick: 24px; }
+[data-tempo="fast"] { --tick: 8px; }
+.section, .cs-section, .metronome {
+  border-top: 0;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)),
+    repeating-linear-gradient(to right, var(--ground) 0 1px, transparent 1px var(--tick, 24px)),
+    repeating-linear-gradient(to right, var(--ground) 0 1px, transparent 1px calc(var(--tick, 24px) * 4));
+  background-size: 100% 1px, 100% 6px, 100% 11px;
+  background-position: 0 0, 0 1px, 0 1px;
+  background-repeat: no-repeat;
+}
+.metronome { height: 12px; margin-bottom: -8px; }

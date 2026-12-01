@@ -32,7 +32,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         right={`Case study · No. ${p.no} of ${String(projects.length).padStart(2, '0')}`}
       />
 
-      <main>
+      <main data-tempo={p.tempo}>
         <section className="cs-head" aria-labelledby="cs-title">
           <p className="label accent">{p.field}</p>
           <h1 id="cs-title" className="cs-title">

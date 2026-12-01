@@ -32,6 +32,8 @@ export type Project = {
   no: string
   title: string
   field: string
+  /** Metronome tick spacing: slow = years, fast = hours. */
+  tempo: 'slow' | 'steady' | 'fast'
   year: string
   summary: string
   deck: string
@@ -48,6 +50,7 @@ export const projects: Project[] = [
     no: '01',
     title: 'Almanac Grid',
     field: 'Energy',
+    tempo: 'slow',
     year: '2026',
     summary:
       'A free tracker of the path a proposed power plant takes in five Southwest states: how long federal land permits take, and how far grid-connection requests get. Built to measure what BAAJA, the permitting bill, changes.',
@@ -239,6 +242,7 @@ export const projects: Project[] = [
     no: '02',
     title: 'PG&E Rate Comparer',
     field: 'Energy',
+    tempo: 'slow',
     year: '2026',
     summary:
       "Prices a household's hourly usage under each PG&E residential plan, splits delivery from community choice generation charges, and checks the model against real bills. It now runs entirely in the browser, so a household's data never leaves its device.",
@@ -361,6 +365,7 @@ export const projects: Project[] = [
     no: '03',
     title: '2026 House Polling',
     field: 'Elections',
+    tempo: 'fast',
     year: '2026',
     summary:
       'All 435 House districts as an equal-size hex cartogram, with approval tracking, issue polling, and candidates and fundraising for every district.',
@@ -454,6 +459,7 @@ export const projects: Project[] = [
     no: '04',
     title: 'Situation Monitor',
     field: 'News',
+    tempo: 'fast',
     year: '2026',
     summary:
       'A live dashboard of what is happening right now: trending topics, hazards, weather alerts, prediction markets and internet outages, with AI summaries.',
@@ -552,6 +558,7 @@ export const projects: Project[] = [
     no: '05',
     title: 'Project Oracle',
     field: 'Workflow',
+    tempo: 'steady',
     year: '2026',
     summary:
       'A Claude-powered product workflow that keeps one shared record of a project and hands it straight to engineering.',

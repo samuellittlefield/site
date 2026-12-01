@@ -43,7 +43,7 @@ export default function Home() {
           </nav>
         </section>
 
-        <section id="work" className="section" aria-labelledby="lead-title">
+        <section id="work" className="section" data-tempo={lead.tempo} aria-labelledby="lead-title">
           <p className="label" style={{ margin: '0 0 40px' }}>
             <span className="no">No. {lead.no}</span> · Lead project · Permitting and the grid · {lead.year}
           </p>
@@ -92,7 +92,8 @@ export default function Home() {
           </div>
           <div className="work-grid">
             {rest.map((p) => (
-              <article key={p.slug} className="work">
+              <article key={p.slug} className="work" data-tempo={p.tempo}>
+                <div className="metronome" aria-hidden="true" />
                 {p.image ? (
                   <Link href={`/work/${p.slug}`} aria-hidden="true" tabIndex={-1}>
                     <Plate src={p.image.src} alt="" />
@@ -124,7 +125,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" style={{ borderTopColor: 'var(--rule)', paddingBottom: 88 }} aria-labelledby="progress-title">
+        <section className="section" style={{ paddingBottom: 88 }} aria-labelledby="progress-title">
           <div className="row">
             <h2 id="progress-title" className="label" style={{ margin: 0 }}>
               In progress
