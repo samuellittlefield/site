@@ -181,19 +181,23 @@ a:hover { color: var(--accent); }
   color: var(--ink); background-image: var(--sudden-mark); text-decoration: none;
 }
 
-/* Metronome rules (Story 2): a hairline with terracotta ticks hanging below it.
-   Tick spacing follows the project's tempo; every fourth tick is a downbeat. */
-[data-tempo="slow"] { --tick: 48px; }
-[data-tempo="steady"] { --tick: 24px; }
-[data-tempo="fast"] { --tick: 8px; }
-.section, .cs-section, .metronome {
-  border-top: 0;
-  background-image:
-    linear-gradient(var(--ink), var(--ink)),
-    repeating-linear-gradient(to right, var(--ground) 0 1px, transparent 1px var(--tick, 24px)),
-    repeating-linear-gradient(to right, var(--ground) 0 1px, transparent 1px calc(var(--tick, 24px) * 4));
-  background-size: 100% 1px, 100% 6px, 100% 11px;
-  background-position: 0 0, 0 1px, 0 1px;
-  background-repeat: no-repeat;
+/* Beat marks (Story 2): a plain hairline with four terracotta beat dots at
+   its left edge. The first dot is the downbeat. Spacing follows tempo. */
+[data-tempo="slow"] { --beat: 28px; }
+[data-tempo="steady"] { --beat: 18px; }
+[data-tempo="fast"] { --beat: 11px; }
+.section, .cs-section, .metronome { border-top: 1px solid var(--ink); position: relative; }
+.section::before, .cs-section::before, .metronome::before {
+  /* four beats; each dot 7px, centered 3.5px into its tile */
+  content: ""; position: absolute; top: 9px; left: 2px;
+  width: calc(var(--beat, 18px) * 3 + 7px); height: 7px;
+  background: radial-gradient(circle at 3.5px 3.5px, var(--ground) 3px, transparent 3.6px) 0 0 / var(--beat, 18px) 7px repeat-x;
 }
-.metronome { height: 12px; margin-bottom: -8px; }
+.section::after, .cs-section::after, .metronome::after {
+  /* downbeat ring around the first dot */
+  content: ""; position: absolute; top: 5.5px; left: -1.5px; width: 14px; height: 14px;
+  box-sizing: border-box; border: 1px solid var(--ground); border-radius: 50%;
+}
+.metronome { height: 20px; margin-bottom: -8px; }
+.section { padding-top: 30px; }
+.cs-section { padding-top: 30px; }
