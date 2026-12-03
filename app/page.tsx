@@ -164,7 +164,7 @@ export default function Home() {
       </main>
 
       <footer className="footer">
-        <span>Set in Newsreader and IBM Plex Mono.</span>
+        <span>Set in Schibsted Grotesk, Newsreader and IBM Plex Mono.</span>
         <span>© 2026 Samuel Littlefield</span>
       </footer>
     </div>

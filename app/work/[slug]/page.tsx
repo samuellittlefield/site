@@ -101,7 +101,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       </main>
 
       <footer className="footer">
-        <span>Set in Newsreader and IBM Plex Mono.</span>
+        <span>Set in Schibsted Grotesk, Newsreader and IBM Plex Mono.</span>
         <span>© 2026 Samuel Littlefield</span>
       </footer>
     </div>
