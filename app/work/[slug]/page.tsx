@@ -39,6 +39,15 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             {p.title}
           </h1>
           <p className="cs-deck">{p.deck}</p>
+          {p.hero && (
+            <figure className="stat cs-hero">
+              <div className="stat-row">
+                <span className="stat-num">{p.hero.value}</span>
+                {p.hero.unit && <span className="stat-unit mono">{p.hero.unit}</span>}
+              </div>
+              <figcaption>{p.hero.caption}</figcaption>
+            </figure>
+          )}
           <dl className="meta">
             {p.meta.map((m) => (
               <div key={m.label}>

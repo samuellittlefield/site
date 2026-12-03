@@ -34,6 +34,8 @@ export type Project = {
   field: string
   /** Metronome tick spacing: slow = years, fast = hours. */
   tempo: 'slow' | 'steady' | 'fast'
+  /** Case study hero figure (Story 5). Styled by tempo: slow = green, fast = lime mark. */
+  hero?: { value: string; unit?: string; caption: string }
   year: string
   summary: string
   deck: string
@@ -51,6 +53,7 @@ export const projects: Project[] = [
     title: 'Almanac Grid',
     field: 'Energy',
     tempo: 'slow',
+    hero: { value: '92%', caption: 'Open BLM solar applications more than 60 days past deadline on November 17, 2026, against a 67% baseline for the previous five years.' },
     year: '2026',
     summary:
       'A free tracker of the path a proposed power plant takes in five Southwest states: how long federal land permits take, and how far grid-connection requests get. Built to measure what BAAJA, the permitting bill, changes.',
@@ -243,6 +246,7 @@ export const projects: Project[] = [
     title: 'PG&E Rate Comparer',
     field: 'Energy',
     tempo: 'slow',
+    hero: { value: '$178', unit: 'a year', caption: 'Saved by moving the sample household to E-TOU-D from E-TOU-C, the plan it is on today.' },
     year: '2026',
     summary:
       "Prices a household's hourly usage under each PG&E residential plan, splits delivery from community choice generation charges, and checks the model against real bills. It now runs entirely in the browser, so a household's data never leaves its device.",
@@ -366,6 +370,7 @@ export const projects: Project[] = [
     title: '2026 House Polling',
     field: 'Elections',
     tempo: 'fast',
+    hero: { value: '6', unit: 'sources', caption: 'VoteHub and Economist/YouGov polls, Wikipedia candidate lists, FEC fundraising, and Kalshi and Polymarket odds, on one page.' },
     year: '2026',
     summary:
       'All 435 House districts as an equal-size hex cartogram, with approval tracking, issue polling, and candidates and fundraising for every district.',
@@ -374,7 +379,7 @@ export const projects: Project[] = [
     meta: [
       { label: 'Role', value: 'Solo project' },
       { label: 'Year', value: '2026' },
-      { label: 'Sources', value: 'VoteHub, Wikipedia, FEC, Economist/YouGov' },
+      { label: 'Sources', value: 'VoteHub, Wikipedia, FEC, Economist/YouGov, Kalshi, Polymarket' },
       { label: 'Built with', value: 'React, FastAPI, PostgreSQL' },
       { label: 'Status', value: 'Live ↗', href: 'https://news-site-aggregator.vercel.app/polls' },
     ],
@@ -460,6 +465,7 @@ export const projects: Project[] = [
     title: 'Situation Monitor',
     field: 'News',
     tempo: 'fast',
+    hero: { value: '5', unit: 'minutes', caption: 'How often the fastest feed, earthquakes, refreshes. The slowest, natural events, refreshes every 6 hours.' },
     year: '2026',
     summary:
       'A live dashboard of what is happening right now: trending topics, hazards, weather alerts, prediction markets and internet outages, with AI summaries.',

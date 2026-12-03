@@ -200,3 +200,13 @@ a:hover { color: var(--accent); }
 .display, .cs-title { letter-spacing: -0.035em; }
 .h-feature, .work h3, .next-title { letter-spacing: -0.03em; }
 .wordmark, .toc li a, .project-name { letter-spacing: -0.015em; }
+
+/* Hero figures (Story 5): the project's tempo sets the color.
+   Slow = green text. Fast = ink text on the lime mark (lime is never text). */
+.cs-hero { max-width: 46rem; }
+.stat-unit { font-size: 20px; color: var(--muted); }
+[data-tempo="slow"] .cs-hero .stat-num { color: var(--slow); }
+[data-tempo="fast"] .cs-hero .stat-num {
+  color: var(--ink); background-image: var(--sudden-mark);
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 0.06em;
+}
