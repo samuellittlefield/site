@@ -40,11 +40,31 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </h1>
           <p className="cs-deck">{p.deck}</p>
           {p.hero && (
-            <figure className="stat cs-hero">
+            <figure className={`stat cs-hero${p.hero.meter ? ' cs-hero--lead' : ''}`}>
               <div className="stat-row">
                 <span className="stat-num">{p.hero.value}</span>
                 {p.hero.unit && <span className="stat-unit mono">{p.hero.unit}</span>}
               </div>
+              {p.hero.meter && (
+                <div
+                  className="meter"
+                  role="img"
+                  aria-label={`${p.hero.meter.value}% now, against ${p.hero.meter.baseline}% for the ${p.hero.meter.baselineLabel.toLowerCase()}`}
+                >
+                  <div className="meter-track">
+                    <div className="meter-fill" style={{ width: `${p.hero.meter.value}%` }} />
+                    <div className="meter-base" style={{ left: `${p.hero.meter.baseline}%` }}>
+                      <span>
+                        {p.hero.meter.baselineLabel} · {p.hero.meter.baseline}%
+                      </span>
+                    </div>
+                  </div>
+                  <div className="meter-scale mono">
+                    <span>0%</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+              )}
               <figcaption>{p.hero.caption}</figcaption>
             </figure>
           )}

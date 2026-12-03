@@ -35,7 +35,13 @@ export type Project = {
   /** Metronome tick spacing: slow = years, fast = hours. */
   tempo: 'slow' | 'steady' | 'fast'
   /** Case study hero figure (Story 5). Styled by tempo: slow = green, fast = lime mark. */
-  hero?: { value: string; unit?: string; caption: string }
+  hero?: {
+    value: string
+    unit?: string
+    caption: string
+    /** Optional bar: the figure against a baseline, both in percent. */
+    meter?: { value: number; baseline: number; baselineLabel: string }
+  }
   year: string
   summary: string
   deck: string
@@ -53,7 +59,7 @@ export const projects: Project[] = [
     title: 'Almanac Grid',
     field: 'Energy',
     tempo: 'slow',
-    hero: { value: '92%', caption: 'Open BLM solar applications more than 60 days past deadline on November 17, 2026, against a 67% baseline for the previous five years.' },
+    hero: { value: '92%', caption: 'Open BLM solar applications more than 60 days past deadline on November 17, 2026, against a 67% baseline for the previous five years.', meter: { value: 92, baseline: 67, baselineLabel: 'Previous five years' } },
     year: '2026',
     summary:
       'A free tracker of the path a proposed power plant takes in five Southwest states: how long federal land permits take, and how far grid-connection requests get. Built to measure what BAAJA, the permitting bill, changes.',
