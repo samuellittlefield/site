@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Newsreader, IBM_Plex_Mono } from 'next/font/google'
+import { Newsreader, IBM_Plex_Mono, Schibsted_Grotesk } from 'next/font/google'
 import './globals.css'
 
 const serif = Newsreader({
@@ -7,6 +7,13 @@ const serif = Newsreader({
   style: ['normal', 'italic'],
   axes: ['opsz'],
   variable: '--font-serif',
+})
+
+// Names and headlines (Story 3). Variable font, so no weight list needed.
+const sans = Schibsted_Grotesk({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-sans',
 })
 
 const mono = IBM_Plex_Mono({
@@ -27,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   )

@@ -17,6 +17,7 @@
   --sudden-halo: none;
   --accent: var(--slow);
   --serif: var(--font-serif), Georgia, 'Times New Roman', serif;
+  --sans: var(--font-sans), 'Helvetica Neue', Arial, sans-serif;
   --mono: var(--font-mono), ui-monospace, Menlo, monospace;
   --gutter: clamp(20px, 5vw, 64px);
   color-scheme: light;
@@ -190,3 +191,12 @@ a:hover { color: var(--accent); }
   box-shadow: 0 0 0 3px var(--paper);
 }
 .metronome { height: 12px; margin-bottom: -8px; }
+
+/* Headline font (Story 3): names and headlines in Schibsted Grotesk;
+   the serif stays for reading text, the mono for labels. */
+.display, .h-feature, .work h3, .cs-title, .next-title, .wordmark, .toc li a, .project-name {
+  font-family: var(--sans); font-weight: 500;
+}
+.display, .cs-title { letter-spacing: -0.035em; }
+.h-feature, .work h3, .next-title { letter-spacing: -0.03em; }
+.wordmark, .toc li a, .project-name { letter-spacing: -0.015em; }
