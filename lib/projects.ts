@@ -19,6 +19,26 @@ export type Block =
       rows: { cells: string[]; emphasis?: number[] }[]
     }
   | { type: 'placeholder'; text: string }
+  | {
+      type: 'trail'
+      steps: { label: string; title: string; quote: string; fact: string; href: string; linkText: string }[]
+    }
+  | {
+      type: 'board'
+      title: string
+      note: string
+      tickets: {
+        id: string
+        kind: 'Behavior' | 'Data'
+        title: string
+        route: string
+        agent: string
+        reviewer: string
+        me: string
+        outcome: string
+        href: string
+      }[]
+    }
 
 export type Section = {
   id: string
@@ -49,6 +69,8 @@ export type Project = {
   meta: { label: string; value: string; href?: string }[]
   links: { label: string; href: string }[]
   image?: { src: string; alt: string; caption: string }
+  /** Homepage plate text for projects with no screenshot. */
+  plateQuote?: string
   sections: Section[]
 }
 
@@ -567,20 +589,26 @@ export const projects: Project[] = [
   },
   {
     slug: 'project-oracle',
+    plateQuote: 'One shared record of a project, from first signal to Jira epic.',
     no: '05',
     title: 'Project Oracle',
     field: 'Workflow',
     tempo: 'steady',
+    hero: {
+      value: '6',
+      unit: 'teams',
+      caption: 'Engineering and PM teams that adopted part of the workflow after I presented it.',
+    },
     year: '2026',
     summary:
-      'A Claude-powered product workflow that keeps one shared record of a project and hands it straight to engineering.',
+      'A Claude-powered product workflow that carries one record of a project from first signal to Jira epic.',
     deck: 'What if every team on a project worked from the same record? A Claude-powered workflow for product managers.',
     stack: 'Claude · Jira · Confluence',
     meta: [
       { label: 'Role', value: 'Product manager' },
       { label: 'Year', value: '2026' },
       { label: 'Built with', value: 'Claude, Jira, Confluence' },
-      { label: 'Status', value: 'Internal tool' },
+      { label: 'Status', value: 'Internal tool, demo on request' },
     ],
     links: [],
     sections: [
@@ -590,7 +618,7 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: "On most projects, the PM is the only person holding the whole picture. Every stakeholder's needs pass through them, and they rewrite that picture into specs, updates and tickets for each team along the way. Project Oracle replaces that relay with a shared record. The PM gathers everything a project learns in one place, Claude turns it into the collateral the team has agreed on, and that collateral passes straight to engineering to start development. Every team works from the same stream of information, from the first conversation to the first commit.",
+            text: "On most projects, the PM is the only person holding the whole picture. Every stakeholder's needs pass through them, and they rewrite that picture into specs, updates and tickets for each team along the way. Project Oracle replaces that relay with a shared record. The PM gathers everything a project learns in one place, Claude turns it into each document the team reviews, and the approved plan becomes engineering's tickets. Every team works from the same stream of information, from the first conversation to the first commit.",
           },
         ],
       },
@@ -598,17 +626,71 @@ export const projects: Project[] = [
         id: 'how',
         title: 'How it works',
         blocks: [
-          {
-            type: 'p',
-            text: 'Oracle is a six-step workflow built on Claude, with four working parts.',
-          },
+          { type: 'p', text: 'Claude carries the context forward. People approve every stage.' },
           {
             type: 'list',
             items: [
-              { lead: 'Shared record.', text: 'A Claude project holds everything the PM learns about a project.' },
-              { lead: 'Collateral.', text: 'Claude drafts the documents the team has agreed on from that record.' },
-              { lead: 'Jira and Confluence.', text: 'Where that collateral lands for the rest of the team.' },
-              { lead: 'Code translation layer.', text: 'Hands the agreed spec to engineering to start development.' },
+              { lead: 'A project starts.', text: 'Either the escalation agent surfaces something bigger than one ticket, or a named project is assigned.' },
+              { lead: 'The context gets one home.', text: 'Prior art and meeting notes collect in a dedicated Claude project.' },
+              { lead: 'Stakeholders review a charter.', text: 'That material becomes the project charter, the first Confluence document. Leadership, engineering and customer success review it as the proposal.' },
+              { lead: 'Approval unlocks requirements.', text: 'The verified charter goes back to Claude, which turns it into product requirements in Confluence.' },
+              { lead: 'Product and engineering negotiate the design.', text: 'Neither side hands it to the other finished.' },
+              { lead: 'A ratified design becomes an epic.', text: 'It lands in Jira as individual tickets, and the standard development process takes over.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'run',
+        title: 'See it run',
+        blocks: [
+          {
+            type: 'p',
+            text: "Oracle runs on my employer's systems, so I can't link to it. The same pattern runs in public on 2026 House Polling, my election site: eight changes so far, each taken through four documents before any code. Here is one of them, from start to finish.",
+          },
+          {
+            type: 'trail',
+            steps: [
+              {
+                label: '01 · Feature plan',
+                title: 'Kalshi markets silently stopped ingesting',
+                quote: '“Found nothing because there was nothing” and “found nothing because we could not ask” must not look identical.',
+                fact: 'Diagnosis from live evidence',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/blob/main/docs/features/kalshi-fetch-failure/01-feature-plan.md',
+                linkText: 'Read the plan',
+              },
+              {
+                label: '02 · Acceptance criteria',
+                title: 'What done means, before anyone builds',
+                quote: 'AC-3: An empty fetch never retires existing markets. Retirement is meaningful only relative to a fetch that actually returned markets.',
+                fact: '9 criteria',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/blob/main/docs/features/kalshi-fetch-failure/02-acceptance-criteria.md',
+                linkText: 'Read the criteria',
+              },
+              {
+                label: '03 · Implementation plan',
+                title: 'Evidence first, then the fix',
+                quote: 'Read Railway logs for “Kalshi fetch failed.” Note the status code. Everything else follows from it.',
+                fact: 'Files, order of work, risks',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/blob/main/docs/features/kalshi-fetch-failure/03-implementation-plan.md',
+                linkText: 'Read the plan',
+              },
+              {
+                label: '04 · Test cases',
+                title: 'Every criterion gets a test',
+                quote: 'TC-1: Not success with item_count: 0. That is today’s bug and the reason nobody noticed for a day.',
+                fact: '13 test cases',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/blob/main/docs/features/kalshi-fetch-failure/04-test-cases.md',
+                linkText: 'Read the tests',
+              },
+              {
+                label: '05 · Merged',
+                title: 'Pull request #16',
+                quote: 'Fix silent success on total fetch failure, and empty-fetch retirement.',
+                fact: '40 lines of fix, 143 lines of tests',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/16',
+                linkText: 'See the code',
+              },
             ],
           },
         ],
@@ -620,27 +702,156 @@ export const projects: Project[] = [
           {
             type: 'list',
             items: [
-              { lead: 'Deadline.', text: 'Built to a three-week demo deadline.' },
-              { lead: 'Adoption.', text: 'The most developed AI adoption effort in my division.' },
+              { lead: 'My team.', text: 'Three product managers and about 15 engineers, represented by an engineering manager and director, work from Oracle.' },
+              { lead: 'Adoption.', text: 'I presented it to six engineering and PM teams. Each adopted part of the workflow and iterated from there.' },
+              { lead: 'Deadline.', text: 'The first version was built to a three-week demo deadline.' },
+              { lead: 'Launches.', text: 'When a feature ships, I emulate onboarding for its internal or external users, which leads to much higher adoption.' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'escalation-agent',
+    plateQuote: 'The agent does the digging. People make the calls.',
+    no: '06',
+    title: 'Escalation Agent',
+    field: 'Agents',
+    tempo: 'fast',
+    hero: {
+      value: '20–30',
+      unit: 'escalations a week',
+      caption: 'Investigated by the agent before a person picks them up.',
+    },
+    year: '2026',
+    summary:
+      'A pair of Claude agents that investigate customer escalations each week, with a person approving every call that is not obvious.',
+    deck: 'Can an agent do the digging on a customer escalation, and leave the judgment to people? Two Claude agents in production on my team.',
+    stack: 'Claude · Jira · Confluence · Looker',
+    meta: [
+      { label: 'Role', value: 'Product manager' },
+      { label: 'Year', value: '2026' },
+      { label: 'Built with', value: 'Claude, Jira, Confluence, Looker' },
+      { label: 'Status', value: 'Internal tool, demo on request' },
+    ],
+    links: [],
+    sections: [
+      {
+        id: 'agent',
+        title: 'How it works',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The agent does the digging. People make the calls. Each week, 20 to 30 escalations reach my team from customer support, already categorized and queued. A Claude agent works through the queue on a schedule. It reads each ticket, checks Jira and Confluence for prior cases, then investigates. For a behavior question, it reads the codebase to decide whether the product is working as designed or has a bug. For a data question, it rebuilds the event\'s history from Looker. A second agent reviews every finding and decides whether a response is ready or a PM needs to look. When it finds a bug, it drafts the ticket, and I approve it before it reaches engineering. A shared board tracks where every ticket stands.',
+          },
+        ],
+      },
+      {
+        id: 'run',
+        title: 'See it run',
+        blocks: [
+          {
+            type: 'p',
+            text: "The board at work tracks real customer tickets, so I can't show it. This is a rebuild of it, replaying five real incidents from 2026 House Polling, my public election site, as if each had arrived as an escalation. Open any ticket to follow it through the agent, the reviewer and me.",
+          },
+          {
+            type: 'board',
+            title: 'Escalation board · replay',
+            note: 'Rebuilt for this page. Each finding is taken from that incident’s own investigation notes, and each outcome links to the code that shipped.',
+            tickets: [
               {
-                lead: 'A related concept.',
-                text: 'A feature availability assistant that answers plain-language questions about the product roadmap from Jira data.',
+                id: 'ESC-01',
+                kind: 'Data',
+                title: 'The House forecast shows 96.2% Democratic with no market number beside it.',
+                route: 'Bug → engineering',
+                agent: 'The Kalshi job recorded success with zero markets. The same query run by hand returns four live markets, so the fetch is failing quietly, and the empty result retired every stored market.',
+                reviewer: 'Clear evidence of a defect. Drafts a bug ticket with the reproduction attached.',
+                me: 'Approved the ticket and sent it to engineering.',
+                outcome: 'Fixed in pull request #16',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/16',
+              },
+              {
+                id: 'ESC-02',
+                kind: 'Data',
+                title: 'Economist/YouGov polls haven’t updated in weeks.',
+                route: 'Bug → engineering',
+                agent: 'The newest stored report is 46 days old, and every run since has recorded success with zero items. A newer YouGov poll sits on the same host, so YouGov is still publishing and our discovery step is broken.',
+                reviewer: 'Clear evidence of a defect. Drafts a bug ticket.',
+                me: 'Approved the ticket and sent it to engineering.',
+                outcome: 'Fixed in pull request #13',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/13',
+              },
+              {
+                id: 'ESC-03',
+                kind: 'Behavior',
+                title: 'Why doesn’t any district show polling?',
+                route: 'Bug → engineering',
+                agent: 'Reads the scraper: it looks for per-district Wikipedia pages that don’t exist for 2026, and Wikipedia returns that error as a success, so it fails silently for every district. Real polls sit inside the state pages.',
+                reviewer: 'Not working as designed. Drafts a bug ticket.',
+                me: 'Approved the ticket and sent it to engineering.',
+                outcome: 'Fixed in pull request #8',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/8',
+              },
+              {
+                id: 'ESC-04',
+                kind: 'Behavior',
+                title: 'The forecast says 36% Democratic while the market says 83%.',
+                route: 'Bug → engineering',
+                agent: 'The model reports a swing of exactly zero, the hardcoded fallback. It fell back to the 2024 baseline with no live polling applied, and nothing on screen says so.',
+                reviewer: 'Not working as designed. Drafts a bug ticket.',
+                me: 'Approved the ticket and sent it to engineering.',
+                outcome: 'Fixed in pull request #11',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/11',
+              },
+              {
+                id: 'ESC-05',
+                kind: 'Data',
+                title: 'Is the approval average current?',
+                route: 'PM decision',
+                agent: 'Our ingest is healthy. The upstream approval feed stopped at August 28, so the 21-day average is draining and will soon rest on one pollster.',
+                reviewer: 'Working as designed, but misleading. Not an obvious response, so it goes to a PM.',
+                me: 'Took it over. Decided the page should say how old the data is, and wrote it up as a feature.',
+                outcome: 'Shipped as staleness labels in pull request #15',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/15',
               },
             ],
           },
         ],
       },
       {
-        id: 'learned',
-        title: 'What I learned',
+        id: 'results',
+        title: 'What it delivers',
         blocks: [
           {
             type: 'p',
-            text: 'The hard part of bringing AI into a product team isn\'t the model. It is agreeing on what the shared record should hold, and which collateral the team trusts enough to hand straight to engineering. Building to a three-week demo deadline forced those decisions early.',
+            text: 'It drafts a response for about half of tickets, and about a third of those move toward resolution. Most responses point the submitter in a direction, ask for more information, or help them solve it themselves. Nothing closes until the submitter or support confirms it.',
+          },
+        ],
+      },
+      {
+        id: 'fails',
+        title: 'Where it fails',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The first version had no reviewer, and it hallucinated. Adding a second agent to check every finding was the biggest fix. The failures that remain are failures of judgment: it misreads tickets, trusts a submitter\'s claim it should verify, and follows bad information wherever it leads. Choosing the right tables in Looker was an early weakness until I wrote it a guide to our Looker tables and naming conventions.',
           },
           {
             type: 'p',
-            text: 'The next step is the feature availability assistant: plain-language answers about the roadmap, drawn from the same Jira data.',
+            text: "It isn't autonomous, and in my view it hasn't earned that yet. Getting it there is the work in progress.",
+          },
+        ],
+      },
+      {
+        id: 'context',
+        title: 'Context',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              { lead: 'Feeds Project Oracle.', text: 'When an escalation points to something bigger than one ticket, it can start an Oracle project.' },
+            ],
           },
         ],
       },

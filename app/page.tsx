@@ -100,8 +100,8 @@ export default function Home() {
                   </Link>
                 ) : (
                   <div className="plate-text">
-                    <p className="label">Internal tool · No public build</p>
-                    <p className="plate-quote">One shared record of a project, handed straight to engineering.</p>
+                    <p className="label">Internal tool · Demo on request</p>
+                    <p className="plate-quote">{p.plateQuote}</p>
                   </div>
                 )}
                 <p className="label">
