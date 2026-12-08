@@ -62,6 +62,12 @@ export type Project = {
     /** Optional bar: the figure against a baseline, both in percent. */
     meter?: { value: number; baseline: number; baselineLabel: string }
   }
+  /** Case study hero graphic: a workflow drawn as stages. Used in place of a hero figure. */
+  flow?: {
+    caption: string
+    legend: { claude: string; people: string }
+    steps: { name: string; actor: string; kind: 'claude' | 'people' | 'edge' }[]
+  }
   year: string
   summary: string
   deck: string
@@ -594,15 +600,22 @@ export const projects: Project[] = [
     title: 'Project Oracle',
     field: 'Workflow',
     tempo: 'steady',
-    hero: {
-      value: '6',
-      unit: 'teams',
-      caption: 'Engineering and PM teams that adopted part of the workflow after I presented it.',
+    flow: {
+      caption: 'Six stages from first signal to Jira epic. Claude drafts each document, and people approve it before the project moves on.',
+      legend: { claude: 'Claude drafts', people: 'People approve' },
+      steps: [
+        { name: 'Signal', actor: 'Agent or PM', kind: 'edge' },
+        { name: 'Shared record', actor: 'Claude', kind: 'claude' },
+        { name: 'Charter', actor: 'Stakeholders', kind: 'people' },
+        { name: 'Requirements', actor: 'Claude', kind: 'claude' },
+        { name: 'Design', actor: 'PM + engineering', kind: 'people' },
+        { name: 'Jira epic', actor: 'Engineering', kind: 'edge' },
+      ],
     },
     year: '2026',
     summary:
       'A Claude-powered product workflow that carries one record of a project from first signal to Jira epic.',
-    deck: 'What if every team on a project worked from the same record? A Claude-powered workflow for product managers.',
+    deck: 'A Claude-powered workflow that keeps every team on a project working from one shared record.',
     stack: 'Claude · Jira · Confluence',
     meta: [
       { label: 'Role', value: 'Product manager' },
