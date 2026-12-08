@@ -607,12 +607,12 @@ export const projects: Project[] = [
           {
             type: 'list',
             items: [
-              { lead: '1. A project starts.', text: 'Either the escalation agent surfaces something bigger than one ticket, or a named project is assigned.' },
-              { lead: '2. The context gets one home.', text: 'Prior art and meeting notes collect in a dedicated Claude project.' },
-              { lead: '3. Stakeholders review a charter.', text: 'That material becomes the project charter, the first Confluence document. Leadership, engineering and customer success review it as the proposal.' },
-              { lead: '4. Approval unlocks requirements.', text: 'The verified charter goes back to Claude, which turns it into product requirements in Confluence.' },
-              { lead: '5. Product and engineering negotiate the design.', text: 'Neither side hands it to the other finished.' },
-              { lead: '6. A ratified design becomes an epic.', text: 'It lands in Jira as individual tickets, and the standard development process takes over.' },
+              { lead: 'A project starts.', text: 'Either the escalation agent surfaces something bigger than one ticket, or a named project is assigned.' },
+              { lead: 'The context gets one home.', text: 'Prior art and meeting notes collect in a dedicated Claude project.' },
+              { lead: 'Stakeholders review a charter.', text: 'That material becomes the project charter, the first Confluence document. Leadership, engineering and customer success review it as the proposal.' },
+              { lead: 'Approval unlocks requirements.', text: 'The verified charter goes back to Claude, which turns it into product requirements in Confluence.' },
+              { lead: 'Product and engineering negotiate the design.', text: 'Neither side hands it to the other finished.' },
+              { lead: 'A ratified design becomes an epic.', text: 'It lands in Jira as individual tickets, and the standard development process takes over.' },
             ],
           },
         ],
