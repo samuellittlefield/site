@@ -49,6 +49,8 @@ export type Project = {
   meta: { label: string; value: string; href?: string }[]
   links: { label: string; href: string }[]
   image?: { src: string; alt: string; caption: string }
+  /** Homepage plate text for projects with no screenshot. */
+  plateQuote?: string
   sections: Section[]
 }
 
@@ -567,24 +569,25 @@ export const projects: Project[] = [
   },
   {
     slug: 'project-oracle',
+    plateQuote: 'One shared record of a project, from first signal to Jira epic.',
     no: '05',
     title: 'Project Oracle',
     field: 'Workflow',
     tempo: 'steady',
     hero: {
-      value: '20–30',
-      unit: 'escalations a week',
-      caption: 'Investigated by the escalation agent before a person picks them up.',
+      value: '6',
+      unit: 'teams',
+      caption: 'Engineering and PM teams that adopted part of the workflow after I presented it.',
     },
     year: '2026',
     summary:
-      'A Claude-powered product workflow, and the agents running on it, that carries one record of a project from first signal to Jira epic.',
-    deck: 'What if every team on a project worked from the same record? A Claude-powered workflow for product managers, and the agents that run on it.',
-    stack: 'Claude · Jira · Confluence · Looker',
+      'A Claude-powered product workflow that carries one record of a project from first signal to Jira epic.',
+    deck: 'What if every team on a project worked from the same record? A Claude-powered workflow for product managers.',
+    stack: 'Claude · Jira · Confluence',
     meta: [
       { label: 'Role', value: 'Product manager' },
       { label: 'Year', value: '2026' },
-      { label: 'Built with', value: 'Claude, Jira, Confluence, Looker' },
+      { label: 'Built with', value: 'Claude, Jira, Confluence' },
       { label: 'Status', value: 'Internal tool, demo on request' },
     ],
     links: [],
@@ -618,13 +621,61 @@ export const projects: Project[] = [
         ],
       },
       {
+        id: 'context',
+        title: 'Context',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              { lead: 'My team.', text: 'Three product managers and about 15 engineers, represented by an engineering manager and director, work from Oracle.' },
+              { lead: 'Adoption.', text: 'I presented it to six engineering and PM teams. Each adopted part of the workflow and iterated from there.' },
+              { lead: 'Deadline.', text: 'The first version was built to a three-week demo deadline.' },
+              { lead: 'Launches.', text: 'When a feature ships, I emulate onboarding for its internal or external users, which leads to much higher adoption.' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'escalation-agent',
+    plateQuote: 'The agent does the digging. People make the calls.',
+    no: '06',
+    title: 'Escalation Agent',
+    field: 'Agents',
+    tempo: 'fast',
+    hero: {
+      value: '20–30',
+      unit: 'escalations a week',
+      caption: 'Investigated by the agent before a person picks them up.',
+    },
+    year: '2026',
+    summary:
+      'A pair of Claude agents that investigate customer escalations each week, with a person approving every call that is not obvious.',
+    deck: 'Can an agent do the digging on a customer escalation, and leave the judgment to people? Two Claude agents in production on my team.',
+    stack: 'Claude · Jira · Confluence · Looker',
+    meta: [
+      { label: 'Role', value: 'Product manager' },
+      { label: 'Year', value: '2026' },
+      { label: 'Built with', value: 'Claude, Jira, Confluence, Looker' },
+      { label: 'Status', value: 'Internal tool, demo on request' },
+    ],
+    links: [],
+    sections: [
+      {
         id: 'agent',
-        title: 'In production: the escalation agent',
+        title: 'How it works',
         blocks: [
           {
             type: 'p',
             text: 'The agent does the digging. People make the calls. Each week, 20 to 30 escalations reach my team from customer support, already categorized and queued. A Claude agent works through the queue on a schedule. It reads each ticket, checks Jira and Confluence for prior cases, then investigates. For a behavior question, it reads the codebase to decide whether the product is working as designed or has a bug. For a data question, it rebuilds the event\'s history from Looker. A second agent reviews every finding and decides whether a response is ready or a PM needs to look. When it finds a bug, it drafts the ticket, and I approve it before it reaches engineering. A shared board tracks where every ticket stands.',
           },
+        ],
+      },
+      {
+        id: 'results',
+        title: 'What it delivers',
+        blocks: [
           {
             type: 'p',
             text: 'It drafts a response for about half of tickets, and about a third of those move toward resolution. Most responses point the submitter in a direction, ask for more information, or help them solve it themselves. Nothing closes until the submitter or support confirms it.',
@@ -652,10 +703,7 @@ export const projects: Project[] = [
           {
             type: 'list',
             items: [
-              { lead: 'My team.', text: 'Three product managers and about 15 engineers, represented by an engineering manager and director, work from Oracle.' },
-              { lead: 'Adoption.', text: 'I presented it to six engineering and PM teams. Each adopted part of the workflow and iterated from there.' },
-              { lead: 'Deadline.', text: 'The first version was built to a three-week demo deadline.' },
-              { lead: 'Launches.', text: 'When a feature ships, I emulate onboarding for its internal or external users, which leads to much higher adoption.' },
+              { lead: 'Feeds Project Oracle.', text: 'When an escalation points to something bigger than one ticket, it can start an Oracle project.' },
             ],
           },
         ],
