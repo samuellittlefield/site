@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import Masthead from '@/components/Masthead'
 import Plate from '@/components/Plate'
 import Blocks from '@/components/Blocks'
+import Flow from '@/components/Flow'
 import { getProject, nextProject, projects } from '@/lib/projects'
 
 export const dynamicParams = false
@@ -39,6 +40,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             {p.title}
           </h1>
           <p className="cs-deck">{p.deck}</p>
+          {p.flow && <Flow flow={p.flow} />}
           {p.hero && (
             <figure className={`stat cs-hero${p.hero.meter ? ' cs-hero--lead' : ''}`}>
               <div className="stat-row">
