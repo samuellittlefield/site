@@ -646,7 +646,7 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: "Oracle runs on my employer's systems, so I can't link to it. The same pattern runs in public on Situation Monitor, my own project: 16 changes so far, each taken through four documents before any code. Here is one of them, from start to finish.",
+            text: "Oracle runs on my employer's systems, so I can't link to it. The same pattern runs in public on 2026 House Polling, my election site: eight changes so far, each taken through four documents before any code. Here is one of them, from start to finish.",
           },
           {
             type: 'trail',
@@ -753,7 +753,7 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: "The board at work tracks real customer tickets, so I can't show it. This is a rebuild of it, replaying five real incidents from Situation Monitor, my own public project, as if each had arrived as an escalation. Open any ticket to follow it through the agent, the reviewer and me.",
+            text: "The board at work tracks real customer tickets, so I can't show it. This is a rebuild of it, replaying five real incidents from 2026 House Polling, my public election site, as if each had arrived as an escalation. Open any ticket to follow it through the agent, the reviewer and me.",
           },
           {
             type: 'board',
