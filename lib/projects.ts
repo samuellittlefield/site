@@ -19,6 +19,26 @@ export type Block =
       rows: { cells: string[]; emphasis?: number[] }[]
     }
   | { type: 'placeholder'; text: string }
+  | {
+      type: 'trail'
+      steps: { label: string; title: string; quote: string; fact: string; href: string; linkText: string }[]
+    }
+  | {
+      type: 'board'
+      title: string
+      note: string
+      tickets: {
+        id: string
+        kind: 'Behavior' | 'Data'
+        title: string
+        route: string
+        agent: string
+        reviewer: string
+        me: string
+        outcome: string
+        href: string
+      }[]
+    }
 
 export type Section = {
   id: string
@@ -621,6 +641,61 @@ export const projects: Project[] = [
         ],
       },
       {
+        id: 'run',
+        title: 'See it run',
+        blocks: [
+          {
+            type: 'p',
+            text: "Oracle runs on my employer's systems, so I can't link to it. The same pattern runs in public on Situation Monitor, my own project: 16 changes so far, each taken through four documents before any code. Here is one of them, from start to finish.",
+          },
+          {
+            type: 'trail',
+            steps: [
+              {
+                label: '01 · Feature plan',
+                title: 'Kalshi markets silently stopped ingesting',
+                quote: '“Found nothing because there was nothing” and “found nothing because we could not ask” must not look identical.',
+                fact: 'Diagnosis from live evidence',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/blob/main/docs/features/kalshi-fetch-failure/01-feature-plan.md',
+                linkText: 'Read the plan',
+              },
+              {
+                label: '02 · Acceptance criteria',
+                title: 'What done means, before anyone builds',
+                quote: 'AC-3: An empty fetch never retires existing markets. Retirement is meaningful only relative to a fetch that actually returned markets.',
+                fact: '9 criteria',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/blob/main/docs/features/kalshi-fetch-failure/02-acceptance-criteria.md',
+                linkText: 'Read the criteria',
+              },
+              {
+                label: '03 · Implementation plan',
+                title: 'Evidence first, then the fix',
+                quote: 'Read Railway logs for “Kalshi fetch failed.” Note the status code. Everything else follows from it.',
+                fact: 'Files, order of work, risks',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/blob/main/docs/features/kalshi-fetch-failure/03-implementation-plan.md',
+                linkText: 'Read the plan',
+              },
+              {
+                label: '04 · Test cases',
+                title: 'Every criterion gets a test',
+                quote: 'TC-1: Not success with item_count: 0. That is today’s bug and the reason nobody noticed for a day.',
+                fact: '13 test cases',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/blob/main/docs/features/kalshi-fetch-failure/04-test-cases.md',
+                linkText: 'Read the tests',
+              },
+              {
+                label: '05 · Merged',
+                title: 'Pull request #16',
+                quote: 'Fix silent success on total fetch failure, and empty-fetch retirement.',
+                fact: '40 lines of fix, 143 lines of tests',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/16',
+                linkText: 'See the code',
+              },
+            ],
+          },
+        ],
+      },
+      {
         id: 'context',
         title: 'Context',
         blocks: [
@@ -669,6 +744,78 @@ export const projects: Project[] = [
           {
             type: 'p',
             text: 'The agent does the digging. People make the calls. Each week, 20 to 30 escalations reach my team from customer support, already categorized and queued. A Claude agent works through the queue on a schedule. It reads each ticket, checks Jira and Confluence for prior cases, then investigates. For a behavior question, it reads the codebase to decide whether the product is working as designed or has a bug. For a data question, it rebuilds the event\'s history from Looker. A second agent reviews every finding and decides whether a response is ready or a PM needs to look. When it finds a bug, it drafts the ticket, and I approve it before it reaches engineering. A shared board tracks where every ticket stands.',
+          },
+        ],
+      },
+      {
+        id: 'run',
+        title: 'See it run',
+        blocks: [
+          {
+            type: 'p',
+            text: "The board at work tracks real customer tickets, so I can't show it. This is a rebuild of it, replaying five real incidents from Situation Monitor, my own public project, as if each had arrived as an escalation. Open any ticket to follow it through the agent, the reviewer and me.",
+          },
+          {
+            type: 'board',
+            title: 'Escalation board · replay',
+            note: 'Rebuilt for this page. Each finding is taken from that incident’s own investigation notes, and each outcome links to the code that shipped.',
+            tickets: [
+              {
+                id: 'ESC-01',
+                kind: 'Data',
+                title: 'The House forecast shows 96.2% Democratic with no market number beside it.',
+                route: 'Bug → engineering',
+                agent: 'The Kalshi job recorded success with zero markets. The same query run by hand returns four live markets, so the fetch is failing quietly, and the empty result retired every stored market.',
+                reviewer: 'Clear evidence of a defect. Drafts a bug ticket with the reproduction attached.',
+                me: 'Approved the ticket and sent it to engineering.',
+                outcome: 'Fixed in pull request #16',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/16',
+              },
+              {
+                id: 'ESC-02',
+                kind: 'Data',
+                title: 'Economist/YouGov polls haven’t updated in weeks.',
+                route: 'Bug → engineering',
+                agent: 'The newest stored report is 46 days old, and every run since has recorded success with zero items. A newer YouGov poll sits on the same host, so YouGov is still publishing and our discovery step is broken.',
+                reviewer: 'Clear evidence of a defect. Drafts a bug ticket.',
+                me: 'Approved the ticket and sent it to engineering.',
+                outcome: 'Fixed in pull request #13',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/13',
+              },
+              {
+                id: 'ESC-03',
+                kind: 'Behavior',
+                title: 'Why doesn’t any district show polling?',
+                route: 'Bug → engineering',
+                agent: 'Reads the scraper: it looks for per-district Wikipedia pages that don’t exist for 2026, and Wikipedia returns that error as a success, so it fails silently for every district. Real polls sit inside the state pages.',
+                reviewer: 'Not working as designed. Drafts a bug ticket.',
+                me: 'Approved the ticket and sent it to engineering.',
+                outcome: 'Fixed in pull request #8',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/8',
+              },
+              {
+                id: 'ESC-04',
+                kind: 'Behavior',
+                title: 'The forecast says 36% Democratic while the market says 83%.',
+                route: 'Bug → engineering',
+                agent: 'The model reports a swing of exactly zero, the hardcoded fallback. It fell back to the 2024 baseline with no live polling applied, and nothing on screen says so.',
+                reviewer: 'Not working as designed. Drafts a bug ticket.',
+                me: 'Approved the ticket and sent it to engineering.',
+                outcome: 'Fixed in pull request #11',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/11',
+              },
+              {
+                id: 'ESC-05',
+                kind: 'Data',
+                title: 'Is the approval average current?',
+                route: 'PM decision',
+                agent: 'Our ingest is healthy. The upstream approval feed stopped at August 28, so the 21-day average is draining and will soon rest on one pollster.',
+                reviewer: 'Working as designed, but misleading. Not an obvious response, so it goes to a PM.',
+                me: 'Took it over. Decided the page should say how old the data is, and wrote it up as a feature.',
+                outcome: 'Shipped as staleness labels in pull request #15',
+                href: 'https://github.com/samuellittlefield/News-Site-Aggregator/pull/15',
+              },
+            ],
           },
         ],
       },

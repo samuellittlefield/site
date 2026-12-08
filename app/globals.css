@@ -230,3 +230,41 @@ a:hover { color: var(--accent); }
 }
 .meter-scale { display: flex; justify-content: space-between; margin-top: 12px; font-size: 12px; color: var(--muted); }
 @media (max-width: 520px) { .cs-hero--lead { padding: 28px 20px 24px; } .meter-base span { transform: translateX(-70%); } }
+
+/* Trail: one change, document by document. */
+.trail { list-style: none; padding: 0; margin-left: 0; border-left: 1px solid var(--ink); }
+.trail li { position: relative; padding: 0 0 36px 28px; }
+.trail li:last-child { padding-bottom: 4px; }
+.trail li::before { content: ''; position: absolute; left: -6px; top: 4px; width: 9px; height: 9px; background: var(--ground); transform: rotate(45deg); }
+.trail li:last-child::before { background: var(--sudden); box-shadow: inset 0 0 0 1px var(--ink); }
+.trail-label { margin: 0; }
+.trail-title { margin: 6px 0 12px; font-family: var(--sans); font-weight: 500; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+.trail-quote { margin: 0; padding: 14px 16px; background: var(--paper-deep); border-left: 2px solid var(--slow); font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+.trail-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin: 12px 0 0; font-size: 15px; }
+.trail-foot .mono { font-size: 13px; color: var(--muted); }
+
+/* Board: a replay of the escalation flow. */
+.board { margin-inline: 0; border-top: 1px solid var(--ink); }
+.board-head { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ink); }
+.ticket { border-bottom: 1px solid var(--rule); }
+.ticket summary { display: grid; grid-template-columns: 64px 1fr; gap: 6px 12px; padding: 16px 0; cursor: pointer; list-style: none; }
+.ticket summary::-webkit-details-marker { display: none; }
+.ticket summary:focus-visible { outline: 2px solid var(--slow); outline-offset: 2px; }
+.ticket-id { font-size: 13px; color: var(--muted); padding-top: 4px; }
+.ticket-id::before { content: '+ '; color: var(--ground); }
+.ticket[open] .ticket-id::before { content: '− '; }
+.ticket-title { font-size: 19px; line-height: 1.4; }
+.ticket-tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 12px; letter-spacing: 0.04em; padding: 2px 8px; border: 1px solid var(--rule); color: var(--ink-soft); }
+.tag-route { border-color: var(--ink); background: var(--sudden); color: var(--ink); }
+.trace { list-style: none; margin: 0 0 20px 76px; padding: 0; border-left: 1px solid var(--rule); }
+.trace li { padding: 0 0 16px 20px; position: relative; }
+.trace li::before { content: ''; position: absolute; left: -4px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--paper); border: 1px solid var(--ink); }
+.trace li.trace-out::before { background: var(--slow); border-color: var(--slow); }
+.trace p { margin: 4px 0 0; font-size: 17px; line-height: 1.55; }
+.board figcaption { margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 560px) {
+  .ticket summary { grid-template-columns: 1fr; }
+  .ticket-tags { grid-column: 1; }
+  .trace { margin-left: 4px; }
+}
