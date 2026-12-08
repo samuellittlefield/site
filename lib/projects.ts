@@ -646,6 +646,78 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'true-grade',
+    no: '06',
+    title: 'True Grade',
+    field: 'Cycling',
+    tempo: 'slow',
+    hero: { value: '8%', caption: 'The real grade of a climb Ride with GPS showed at 23%, re-measured against USGS survey data.' },
+    year: '2026',
+    summary:
+      'Re-measures any bike route against USGS 1-meter elevation data, so the climbing total and the steep pitches it flags are ones a rider can plan around.',
+    deck: 'How steep is that climb, really? A route checker that re-measures the ground every 33 feet against federal survey data.',
+    stack: 'JavaScript · USGS 3DEP · OpenStreetMap',
+    meta: [
+      { label: 'Role', value: 'Solo project' },
+      { label: 'Year', value: '2026' },
+      { label: 'Sources', value: 'USGS 3DEP, OpenStreetMap, East Bay Regional Park District' },
+      { label: 'Built with', value: 'JavaScript, in the browser' },
+      { label: 'Status', value: 'Live ↗', href: 'https://rutabaga.samuellittlefield.com/' },
+    ],
+    links: [{ label: 'Visit the site', href: 'https://rutabaga.samuellittlefield.com/' }],
+    image: {
+      src: '/work/true-grade.jpg',
+      alt: 'True Grade route checker showing the Bear Creek Road climb with its total climbing, steepest pitch and elevation profile',
+      caption: 'The route checker, with the Bear Creek Road climb as its example.',
+    },
+    sections: [
+      {
+        id: 'why',
+        title: 'Why I built it',
+        blocks: [
+          {
+            type: 'p',
+            text: "A route's numbers decide who shows up for the ride. Ride with GPS showed one of my climbs at 23%; it's really about 8%. A wall like that can talk a friend out of coming. True Grade re-measures a route every 33 feet against USGS 1-meter survey data, so the climbing total and the steep pitches it flags are ones a rider can plan around.",
+          },
+        ],
+        note: 'Works for any route in the United States, the area USGS 1-meter elevation data covers.',
+      },
+      {
+        id: 'how',
+        title: 'How it works',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                lead: 'Bring a route.',
+                text: 'Paste a Ride with GPS link, including a private route’s share link, or drop in a GPX file.',
+              },
+              {
+                lead: 'Re-measure it.',
+                text: 'Every 33 feet along the route, the elevation comes from USGS 3DEP survey data instead of the planner’s own estimate.',
+              },
+              {
+                lead: 'Flag the steep pitches.',
+                text: 'The rider sets what counts as steep, from 8% to 15%, and the elevation profile marks every pitch over that line.',
+              },
+              {
+                lead: 'Check the closures.',
+                text: 'Names the trails a route uses from OpenStreetMap, and checks the ride date against the alternate-weekend rules in the Briones Special Management Area.',
+              },
+            ],
+          },
+        ],
+        note: 'Nothing is saved. A GPX file is read in the browser, and route points go out only to look up elevation and trail names.',
+      },
+      {
+        id: 'learned',
+        title: 'What I learned',
+        blocks: [{ type: 'placeholder', text: '[WHAT I LEARNED: from Samuel’s interview]' }],
+      },
+    ],
+  },
 ]
 
 export function getProject(slug: string) {

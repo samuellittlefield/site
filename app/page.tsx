@@ -125,21 +125,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" style={{ paddingBottom: 88 }} aria-labelledby="progress-title">
-          <div className="row">
-            <h2 id="progress-title" className="label" style={{ margin: 0 }}>
-              In progress
-            </h2>
-            <div className="span-2">
-              <p className="project-name" style={{ margin: 0, fontSize: 30, lineHeight: 1.2 }}>True Grade</p>
-              <p className="body" style={{ margin: '8px 0 0', maxWidth: '36rem' }}>
-                Bike route sheets you can read at a glance: the map, the climbs, and where to find water and
-                bathrooms along the way.
-              </p>
-            </div>
-          </div>
-        </section>
-
         <section id="about" className="section" aria-labelledby="about-title">
           <h2 id="about-title" className="label" style={{ margin: '0 0 40px' }}>
             About
