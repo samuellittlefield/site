@@ -621,7 +621,7 @@ export const projects: Project[] = [
       { label: 'Role', value: 'Product manager' },
       { label: 'Year', value: '2026' },
       { label: 'Built with', value: 'Claude, Jira, Confluence' },
-      { label: 'Status', value: 'Internal tool, demo on request' },
+      { label: 'Status', value: 'Internal tool, public walkthrough below' },
     ],
     links: [],
     sections: [
@@ -746,7 +746,7 @@ export const projects: Project[] = [
       { label: 'Role', value: 'Product manager' },
       { label: 'Year', value: '2026' },
       { label: 'Built with', value: 'Claude, Jira, Confluence, Looker' },
-      { label: 'Status', value: 'Internal tool, demo on request' },
+      { label: 'Status', value: 'Internal tool, public walkthrough below' },
     ],
     links: [],
     sections: [
