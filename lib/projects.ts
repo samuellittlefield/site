@@ -571,16 +571,21 @@ export const projects: Project[] = [
     title: 'Project Oracle',
     field: 'Workflow',
     tempo: 'steady',
+    hero: {
+      value: '20–30',
+      unit: 'escalations a week',
+      caption: 'Investigated by the escalation agent before a person picks them up.',
+    },
     year: '2026',
     summary:
-      'A Claude-powered product workflow that keeps one shared record of a project and hands it straight to engineering.',
-    deck: 'What if every team on a project worked from the same record? A Claude-powered workflow for product managers.',
-    stack: 'Claude · Jira · Confluence',
+      'A Claude-powered product workflow, and the agents running on it, that carries one record of a project from first signal to Jira epic.',
+    deck: 'What if every team on a project worked from the same record? A Claude-powered workflow for product managers, and the agents that run on it.',
+    stack: 'Claude · Jira · Confluence · Looker',
     meta: [
       { label: 'Role', value: 'Product manager' },
       { label: 'Year', value: '2026' },
-      { label: 'Built with', value: 'Claude, Jira, Confluence' },
-      { label: 'Status', value: 'Internal tool' },
+      { label: 'Built with', value: 'Claude, Jira, Confluence, Looker' },
+      { label: 'Status', value: 'Internal tool, demo on request' },
     ],
     links: [],
     sections: [
@@ -590,7 +595,7 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: "On most projects, the PM is the only person holding the whole picture. Every stakeholder's needs pass through them, and they rewrite that picture into specs, updates and tickets for each team along the way. Project Oracle replaces that relay with a shared record. The PM gathers everything a project learns in one place, Claude turns it into the collateral the team has agreed on, and that collateral passes straight to engineering to start development. Every team works from the same stream of information, from the first conversation to the first commit.",
+            text: "On most projects, the PM is the only person holding the whole picture. Every stakeholder's needs pass through them, and they rewrite that picture into specs, updates and tickets for each team along the way. Project Oracle replaces that relay with a shared record. The PM gathers everything a project learns in one place, Claude turns it into each document the team reviews, and the approved plan becomes engineering's tickets. Every team works from the same stream of information, from the first conversation to the first commit.",
           },
         ],
       },
@@ -598,18 +603,45 @@ export const projects: Project[] = [
         id: 'how',
         title: 'How it works',
         blocks: [
-          {
-            type: 'p',
-            text: 'Oracle is a six-step workflow built on Claude, with four working parts.',
-          },
+          { type: 'p', text: 'Claude carries the context forward. People approve every stage.' },
           {
             type: 'list',
             items: [
-              { lead: 'Shared record.', text: 'A Claude project holds everything the PM learns about a project.' },
-              { lead: 'Collateral.', text: 'Claude drafts the documents the team has agreed on from that record.' },
-              { lead: 'Jira and Confluence.', text: 'Where that collateral lands for the rest of the team.' },
-              { lead: 'Code translation layer.', text: 'Hands the agreed spec to engineering to start development.' },
+              { lead: '1. A project starts.', text: 'Either the escalation agent surfaces something bigger than one ticket, or a named project is assigned.' },
+              { lead: '2. The context gets one home.', text: 'Prior art and meeting notes collect in a dedicated Claude project.' },
+              { lead: '3. Stakeholders review a charter.', text: 'That material becomes the project charter, the first Confluence document. Leadership, engineering and customer success review it as the proposal.' },
+              { lead: '4. Approval unlocks requirements.', text: 'The verified charter goes back to Claude, which turns it into product requirements in Confluence.' },
+              { lead: '5. Product and engineering negotiate the design.', text: 'Neither side hands it to the other finished.' },
+              { lead: '6. A ratified design becomes an epic.', text: 'It lands in Jira as individual tickets, and the standard development process takes over.' },
             ],
+          },
+        ],
+      },
+      {
+        id: 'agent',
+        title: 'In production: the escalation agent',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The agent does the digging. People make the calls. Each week, 20 to 30 escalations reach my team from customer support, already categorized and queued. A Claude agent works through the queue on a schedule. It reads each ticket, checks Jira and Confluence for prior cases, then investigates. For a behavior question, it reads the codebase to decide whether the product is working as designed or has a bug. For a data question, it rebuilds the event\'s history from Looker. A second agent reviews every finding and decides whether a response is ready or a PM needs to look. When it finds a bug, it drafts the ticket, and I approve it before it reaches engineering. A shared board tracks where every ticket stands.',
+          },
+          {
+            type: 'p',
+            text: 'It drafts a response for about half of tickets, and about a third of those move toward resolution. Most responses point the submitter in a direction, ask for more information, or help them solve it themselves. Nothing closes until the submitter or support confirms it.',
+          },
+        ],
+      },
+      {
+        id: 'fails',
+        title: 'Where it fails',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The first version had no reviewer, and it hallucinated. Adding a second agent to check every finding was the biggest fix. The failures that remain are failures of judgment: it misreads tickets, trusts a submitter\'s claim it should verify, and follows bad information wherever it leads. Choosing the right tables in Looker was an early weakness until I wrote it a guide to our Looker tables and naming conventions.',
+          },
+          {
+            type: 'p',
+            text: "It isn't autonomous, and in my view it hasn't earned that yet. Getting it there is the work in progress.",
           },
         ],
       },
@@ -620,27 +652,11 @@ export const projects: Project[] = [
           {
             type: 'list',
             items: [
-              { lead: 'Deadline.', text: 'Built to a three-week demo deadline.' },
-              { lead: 'Adoption.', text: 'The most developed AI adoption effort in my division.' },
-              {
-                lead: 'A related concept.',
-                text: 'A feature availability assistant that answers plain-language questions about the product roadmap from Jira data.',
-              },
+              { lead: 'My team.', text: 'Three product managers and about 15 engineers, represented by an engineering manager and director, work from Oracle.' },
+              { lead: 'Adoption.', text: 'I presented it to six engineering and PM teams. Each adopted part of the workflow and iterated from there.' },
+              { lead: 'Deadline.', text: 'The first version was built to a three-week demo deadline.' },
+              { lead: 'Launches.', text: 'When a feature ships, I emulate onboarding for its internal or external users, which leads to much higher adoption.' },
             ],
-          },
-        ],
-      },
-      {
-        id: 'learned',
-        title: 'What I learned',
-        blocks: [
-          {
-            type: 'p',
-            text: 'The hard part of bringing AI into a product team isn\'t the model. It is agreeing on what the shared record should hold, and which collateral the team trusts enough to hand straight to engineering. Building to a three-week demo deadline forced those decisions early.',
-          },
-          {
-            type: 'p',
-            text: 'The next step is the feature availability assistant: plain-language answers about the roadmap, drawn from the same Jira data.',
           },
         ],
       },
