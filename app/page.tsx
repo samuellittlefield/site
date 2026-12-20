@@ -14,13 +14,13 @@ export default function Home() {
         <section className="intro" aria-label="Introduction">
           <div>
             <h1 className="display">
-              I build tools from public data, then write down <em>what I learned.</em>
+              Some things you only understand by <em>building them yourself.</em>
             </h1>
             <p className="lede">
-              I’m a product manager. Each project here started with a question I couldn’t
-              answer from what was already out there: how long a solar permit really takes, what my power bill
-              would be on another plan, how steep a climb actually is. Each case study says what worked and what
-              didn’t.
+              Most of these projects start with a question someone has already answered: how long a solar permit
+              takes, which power plan is cheapest, how steep a climb really is. I’m a product manager, and I build my
+              own answer from public data anyway, because building is how I learn. Sometimes that turns up something
+              nobody had noticed. Each case study says what I found.
             </p>
           </div>
           <nav className="toc" aria-label="Contents">
