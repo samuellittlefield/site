@@ -13,14 +13,11 @@ export default function Home() {
       <main>
         <section className="intro" aria-label="Introduction">
           <div>
-            <h1 className="display">
-              Some things you only understand by <em>building them yourself.</em>
-            </h1>
+            <h1 className="display">Sometimes building something is the best way to learn about it.</h1>
             <p className="lede">
-              Most of these projects start with a question someone has already answered: how long a solar permit
-              takes, which power plan is cheapest, how steep a climb really is. I’m a product manager, and I build my
-              own answer from public data anyway, because building is how I learn. Sometimes that turns up something
-              nobody had noticed. Each case study says what I found.
+              Each of these started as a question public data could answer, and often someone had answered it
+              already. I built my own version anyway. Sometimes that turned up something new. Other times the
+              building was the point.
             </p>
           </div>
           <nav className="toc" aria-label="Contents">
