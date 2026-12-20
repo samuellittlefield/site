@@ -213,16 +213,16 @@ export const projects: Project[] = [
     title: 'Almanac Grid',
     field: 'Energy',
     tempo: 'slow',
-    hero: { value: '92%', caption: 'Open BLM solar applications more than 60 days past deadline on November 17, 2026, against a 67% baseline for the previous five years.', meter: { value: 92, baseline: 67, baselineLabel: 'Previous five years' } },
+    hero: { value: '92%', caption: 'Open BLM solar applications more than 60 days past the §1402 deadline in 2026, against 68% over 2016 to 2025.', meter: { value: 92, baseline: 68, baselineLabel: '2016 to 2025' } },
     year: '2026',
     summary:
-      'A free tracker of the path a proposed power plant takes in five Southwest states: how long federal land permits take, and how far grid-connection requests get. Built to measure what BAAJA, the permitting bill, changes.',
-    deck: 'What stands between a proposed power plant and a built one? A public record of two of those gates, land permits and grid connections, in five Southwest states.',
+      'A free tracker of where U.S. clean energy projects get stuck: federal land permits, grid connections, new transmission and, for wind, the military’s radar review. It started before BAAJA became law, so it can measure what the law changes.',
+    deck: 'What stands between a proposed power plant and a built one? A public record of the gates a U.S. clean energy project has to clear, and where projects stall at each.',
     stack: 'Python · FastAPI · PostgreSQL',
     meta: [
       { label: 'Role', value: 'Solo project' },
       { label: 'Year', value: '2026' },
-      { label: 'Sources', value: 'BLM case records, LBNL queue data' },
+      { label: 'Sources', value: 'BLM case records, LBNL queue data, Defense Department court filings' },
       { label: 'Built with', value: 'Python, FastAPI, PostgreSQL' },
       { label: 'Status', value: 'Live ↗', href: 'https://almanac.samuellittlefield.com/' },
     ],
@@ -230,7 +230,7 @@ export const projects: Project[] = [
     image: {
       src: '/work/almanac-grid.jpg',
       alt: 'Almanac Grid overview page: where U.S. clean energy projects get stuck, with one headline figure for each of four gates',
-      caption: 'The overview page: one figure for each gate a project has to clear.',
+      caption: 'The overview page: one figure for each gate Almanac Grid tracks.',
     },
     sections: [
       {
@@ -239,34 +239,35 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: "BAAJA, the permitting reform bill, aims to speed up federal decisions on energy projects. Reading it with Claude, I found no central record of the projects it would affect, so nothing to measure that aim against. Almanac Grid is that record, scored against the bill's own test.",
+            text: "BAAJA, the permitting reform law signed on December 3, 2026, aims to speed up federal decisions on energy projects. Reading the bill with Claude, I found no central record of the projects it would affect, so nothing to measure that aim against. Almanac Grid is that record, scored against the law's own test.",
           },
           { type: 'p', text: 'Developers and litigators look like its first real readers.' },
         ],
-        note: 'Covers Arizona, Colorado, Nevada, New Mexico and Utah.',
+        note: 'Land permits cover BLM’s western states. Grid connection and transmission cover Arizona, Colorado, Nevada, New Mexico and Utah. The radar review covers onshore wind nationally.',
       },
       {
         id: 'gates',
-        title: 'Four gates',
+        title: 'Five gates',
         blocks: [
           {
             type: 'p',
-            text: 'A proposed power plant has to clear four gates at the same time before it runs, and it can fail at any of them. Almanac Grid measures the first two and maps who plans the third, so that whatever BAAJA changes can be measured against how things work today.',
+            text: 'A proposed power plant has to clear five gates at the same time before it runs, and it can fail at any of them. Almanac Grid measures the first two, maps who plans the third and tracks the fourth, so that whatever BAAJA changes can be measured against how things worked before it.',
           },
           {
             type: 'table',
             align: 'left',
-            caption: 'Table 1. The path to power, and the BAAJA sections that would change each gate.',
+            caption: 'Table 1. The path to power, and the BAAJA sections that change each gate.',
             head: ['Gate', 'Almanac Grid', 'BAAJA'],
             rows: [
               { cells: ['1. Land permit', 'Measures BLM decisions', '§1402 deadlines'] },
               { cells: ['2. Grid connection', 'Measures the queue', '§2106, §2110, §2111'] },
               { cells: ['3. New lines', 'Maps the planners', '§225 joint planning'] },
-              { cells: ['4. Buyer and financing', 'Not measured', 'None'] },
+              { cells: ['4. Radar review (wind)', 'Tracks the Defense Department’s backlog', '—'] },
+              { cells: ['5. Buyer and financing', 'Not measured', 'None'] },
             ],
           },
         ],
-        note: 'The site leads with this diagram: a project moves from proposed to built only when all four gates are open.',
+        note: 'The site opens with one figure for each of the four gates it tracks. A project moves from proposed to built only when all five are open.',
       },
       {
         id: 'decisions',
@@ -276,8 +277,8 @@ export const projects: Project[] = [
             type: 'list',
             items: [
               {
-                lead: 'The bill is framing, not the foundation.',
-                text: "BAAJA isn't law, so the dataset has to be useful on its own. The bill is the sharpest reason someone would want it.",
+                lead: 'The law is framing, not the foundation.',
+                text: "When I started, BAAJA wasn't law, so the dataset had to be useful on its own. Now that it is, the dataset is the record its deadlines get measured against.",
               },
               {
                 lead: 'Check the data exists before scoping.',
@@ -370,8 +371,12 @@ export const projects: Project[] = [
             type: 'p',
             text: 'The grid-connection gate is narrower still. At the end of 2025, the five states had 918 active grid-connection requests for 260 GW, and 21% of that capacity had a signed interconnection agreement. Of the capacity requested from 2000 to 2020, only 8.3% was built by the end of 2025, against 12.8% nationally.',
           },
+          {
+            type: 'p',
+            text: 'Some projects are stuck between gates. At least four solar projects on federal land in California, about 1.6 GW, hold a signed grid-connection agreement and have waited 63 to 68 months for a BLM decision. Up to 15 more may be in the same position. For wind, the Defense Department told a federal court that about 263 onshore projects were still in its radar review on December 4, 2026.',
+          },
         ],
-        note: 'On November 17, 2026, 92% of open solar applications were more than 60 days past deadline, against a 67% baseline for the previous five years.',
+        note: 'In 2026, 92% of open BLM solar applications were more than 60 days past the §1402 deadline, against 68% over 2016 to 2025.',
       },
       {
         id: 'matters',
@@ -379,10 +384,10 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: "BAAJA passed the Senate on November 19, 2026, 62 to 33. The House has not voted on it, and it is not law. Section 1402 would set deadlines for federal permit decisions and let developers sue over a pattern of missed deadlines. Almanac Grid applies that test to BLM's past solar decisions, and says plainly that these figures are not a finding under the bill.",
+            text: "BAAJA became law on December 3, 2026. Section 1402 sets deadlines for federal permit decisions, and from June 1, 2027, a developer can sue over a pattern of missed ones. Almanac Grid froze a baseline on November 17, 2026, 16 days before the law was signed, so every later refresh is measured against how each gate stood before it. The site says plainly that its figures are not a finding under the law.",
           },
         ],
-        note: 'Passed as Senate Amendment 6883 to H.R. 2347. Status checked November 27, 2026.',
+        note: 'The baseline is a dated, citable download: every figure, the input files and checksums.',
       },
       {
         id: 'learned',
