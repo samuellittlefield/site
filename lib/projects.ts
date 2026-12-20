@@ -77,13 +77,139 @@ export type Project = {
   image?: { src: string; alt: string; caption: string }
   /** Homepage plate text for projects with no screenshot. */
   plateQuote?: string
+  /** Small label above plateQuote. Defaults to "Internal tool · Demo on request". */
+  plateLabel?: string
+  /** Homepage lead treatment, used by whichever project is first in the list. */
+  lead?: {
+    kicker: string
+    stat: { from: string; to: string; caption: string }
+  }
   sections: Section[]
 }
 
 export const projects: Project[] = [
   {
-    slug: 'almanac-grid',
+    slug: 'rutabaga',
     no: '01',
+    title: 'Rutabaga',
+    field: 'Cycling',
+    tempo: 'steady',
+    lead: {
+      kicker: 'Route data you can trust',
+      stat: {
+        from: '23%',
+        to: '8%',
+        caption:
+          'The steepest pitch on one of my routes: what Ride with GPS showed, versus the same climb re-measured against USGS survey data.',
+      },
+    },
+    hero: {
+      value: '33',
+      unit: 'feet',
+      caption: 'How often Rutabaga re-measures a route against USGS 1-meter elevation data.',
+    },
+    year: '2026',
+    summary:
+      'Re-measures a bike route against USGS survey data, so the climbing total and steep pitches are ones you can trust, then builds a one-page ride sheet for the group: map, dirt and pavement, climbs, water and restrooms.',
+    deck: 'How steep is that climb, really? A route checker that re-measures every 33 feet against USGS survey data and turns the result into one page for the group ride.',
+    stack: 'JavaScript · Vercel Functions · USGS 3DEP · OpenStreetMap',
+    meta: [
+      { label: 'Role', value: 'Solo project' },
+      { label: 'Year', value: '2026' },
+      { label: 'Sources', value: 'USGS 3DEP elevation, OpenStreetMap, Ride with GPS' },
+      { label: 'Built with', value: 'JavaScript, Vercel Functions' },
+      { label: 'Status', value: 'Live ↗', href: 'https://rutabaga.samuellittlefield.com/' },
+    ],
+    links: [{ label: 'Try it', href: 'https://rutabaga.samuellittlefield.com/' }],
+    image: {
+      src: '/work/rutabaga.jpg',
+      alt: 'Rutabaga route check: climbing, distance, high point and steepest pitch, a Briones closure check, and an elevation profile with steep pitches marked',
+      caption: 'The route check on the built-in example ride, with every pitch of 10% or more marked.',
+    },
+    sections: [
+      {
+        id: 'why',
+        title: 'Why I built it',
+        blocks: [
+          {
+            type: 'p',
+            text: "Route planners often show steep walls that aren't there. Ride with GPS put one of my climbs at 23%. Re-measured against USGS survey data, it is about 8%. When the numbers that decide whether a group can handle a ride are that far off, the planning around them is guesswork.",
+          },
+        ],
+        note: 'Elevation comes from USGS 3DEP, the national 1-meter survey, so the tool works anywhere in the United States.',
+      },
+      {
+        id: 'how',
+        title: 'How it works',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                lead: 'Read the route.',
+                text: 'Paste a Ride with GPS link, public or shared, or drop in a GPX file.',
+              },
+              {
+                lead: 'Re-measure it.',
+                text: 'The track is resampled every 10 meters (33 feet), checked against USGS elevation, smoothed, and searched for steep pitches at the threshold the rider picks.',
+              },
+              {
+                lead: 'Check access.',
+                text: 'OpenStreetMap tags flag stretches closed to bikes, and the Briones bike closure is checked against the ride date.',
+              },
+              {
+                lead: 'Build the ride page.',
+                text: 'One 1080-pixel sheet with the map, the profile, dirt and pavement, the hardest climbs, and water and restrooms within 150 meters of the route, ready to send as an image or PDF.',
+              },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'It runs almost entirely in the browser. Three small server steps fetch what browsers can’t read directly, and nothing is stored.',
+          },
+        ],
+      },
+      {
+        id: 'limits',
+        title: "What the data can't tell you",
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                lead: 'Data dips.',
+                text: 'Culverts and creek crossings can look like steep pitches. The tool labels likely ones "Likely data dip" instead of hiding them.',
+              },
+              {
+                lead: 'Water is unconfirmed.',
+                text: 'Fountains and restrooms come from OpenStreetMap, and fountains are sometimes off.',
+              },
+              {
+                lead: 'Surface is inferred on GPX files.',
+                text: 'GPX carries no surface, so dirt and pavement come from OpenStreetMap tags.',
+              },
+              {
+                lead: 'Public services get busy.',
+                text: 'When the water lookup times out, the ride page builds without it and says so.',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'almanac-grid',
+    lead: {
+      kicker: 'Permitting and the grid',
+      stat: {
+        from: '36%',
+        to: '12%',
+        caption:
+          'Share of BLM solar right-of-way applications decided within 12 months: filed 2016 to 2020, versus filed 2021 to 2025.',
+      },
+    },
+    no: '02',
     title: 'Almanac Grid',
     field: 'Energy',
     tempo: 'slow',
@@ -103,8 +229,8 @@ export const projects: Project[] = [
     links: [{ label: 'Visit the site', href: 'https://almanac.samuellittlefield.com/' }],
     image: {
       src: '/work/almanac-grid.jpg',
-      alt: 'Almanac Grid overview page showing the four gates a proposed power plant has to clear',
-      caption: 'The overview page: the path to power, gate by gate.',
+      alt: 'Almanac Grid overview page: where U.S. clean energy projects get stuck, with one headline figure for each of four gates',
+      caption: 'The overview page: one figure for each gate a project has to clear.',
     },
     sections: [
       {
@@ -276,7 +402,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'pge-rate-comparer',
-    no: '02',
+    no: '03',
     title: 'PG&E Rate Comparer',
     field: 'Energy',
     tempo: 'slow',
@@ -400,7 +526,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'house-polling',
-    no: '03',
+    no: '04',
     title: '2026 House Polling',
     field: 'Elections',
     tempo: 'fast',
@@ -495,7 +621,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'situation-monitor',
-    no: '04',
+    no: '05',
     title: 'Situation Monitor',
     field: 'News',
     tempo: 'fast',
@@ -596,7 +722,7 @@ export const projects: Project[] = [
   {
     slug: 'project-oracle',
     plateQuote: 'One shared record of a project, from first signal to Jira epic.',
-    no: '05',
+    no: '06',
     title: 'Project Oracle',
     field: 'Workflow',
     tempo: 'steady',
@@ -728,7 +854,7 @@ export const projects: Project[] = [
   {
     slug: 'escalation-agent',
     plateQuote: 'The agent does the digging. People make the calls.',
-    no: '06',
+    no: '07',
     title: 'Escalation Agent',
     field: 'Agents',
     tempo: 'fast',
