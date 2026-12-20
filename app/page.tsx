@@ -14,12 +14,13 @@ export default function Home() {
         <section className="intro" aria-label="Introduction">
           <div>
             <h1 className="display">
-              An almanac for the slow and the <em>sudden.</em>
+              I build tools from public data, then write down <em>what I learned.</em>
             </h1>
             <p className="lede">
-              Some systems move in years, like a solar permit waiting on a federal desk. Others turn in an hour,
-              like a news cycle or the evening peak on a power bill. I’m a product manager, and I build tools from
-              public data that keep time with both.
+              I’m a product manager. Each project here started with a question I couldn’t
+              answer from what was already out there: how long a solar permit really takes, what my power bill
+              would be on another plan, how steep a climb actually is. Each case study says what worked and what
+              didn’t.
             </p>
           </div>
           <nav className="toc" aria-label="Contents">
@@ -45,7 +46,7 @@ export default function Home() {
 
         <section id="work" className="section" data-tempo={lead.tempo} aria-labelledby="lead-title">
           <p className="label" style={{ margin: '0 0 40px' }}>
-            <span className="no">No. {lead.no}</span> · Lead project · Permitting and the grid · {lead.year}
+            <span className="no">No. {lead.no}</span> · Lead project{lead.lead ? ` · ${lead.lead.kicker}` : ''} · {lead.year}
           </p>
           <div className="feature">
             <div>
@@ -55,19 +56,18 @@ export default function Home() {
                 </Link>
               </h2>
               <p className="deck">{lead.summary}</p>
-              <figure className="stat">
-                <div className="stat-row">
-                  <span className="stat-num">36%</span>
-                  <span className="mono" style={{ fontSize: 20, color: 'var(--muted)' }}>
-                    to
-                  </span>
-                  <span className="stat-num accent">12%</span>
-                </div>
-                <figcaption>
-                  Share of BLM solar right-of-way applications decided within 12 months: filed 2016 to 2020, versus
-                  filed 2021 to 2025.
-                </figcaption>
-              </figure>
+              {lead.lead && (
+                <figure className="stat">
+                  <div className="stat-row">
+                    <span className="stat-num">{lead.lead.stat.from}</span>
+                    <span className="mono" style={{ fontSize: 20, color: 'var(--muted)' }}>
+                      to
+                    </span>
+                    <span className="stat-num accent">{lead.lead.stat.to}</span>
+                  </div>
+                  <figcaption>{lead.lead.stat.caption}</figcaption>
+                </figure>
+              )}
               <div className="links" style={{ marginTop: 32 }}>
                 {lead.links.map((l) => (
                   <a key={l.href} href={l.href}>
@@ -77,7 +77,14 @@ export default function Home() {
                 <Link href={`/work/${lead.slug}`}>Read the case study →</Link>
               </div>
             </div>
-            {lead.image && <Plate {...lead.image} numeral="I" priority />}
+            {lead.image ? (
+              <Plate {...lead.image} numeral="I" priority />
+            ) : (
+              <div className="plate-text">
+                <p className="label">{lead.plateLabel ?? 'Internal tool · Demo on request'}</p>
+                <p className="plate-quote">{lead.plateQuote}</p>
+              </div>
+            )}
           </div>
         </section>
 
@@ -100,7 +107,7 @@ export default function Home() {
                   </Link>
                 ) : (
                   <div className="plate-text">
-                    <p className="label">Internal tool · Demo on request</p>
+                    <p className="label">{p.plateLabel ?? 'Internal tool · Demo on request'}</p>
                     <p className="plate-quote">{p.plateQuote}</p>
                   </div>
                 )}
@@ -122,21 +129,6 @@ export default function Home() {
                 </div>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section className="section" style={{ paddingBottom: 88 }} aria-labelledby="progress-title">
-          <div className="row">
-            <h2 id="progress-title" className="label" style={{ margin: 0 }}>
-              In progress
-            </h2>
-            <div className="span-2">
-              <p className="project-name" style={{ margin: 0, fontSize: 30, lineHeight: 1.2 }}>True Grade</p>
-              <p className="body" style={{ margin: '8px 0 0', maxWidth: '36rem' }}>
-                Bike route sheets you can read at a glance: the map, the climbs, and where to find water and
-                bathrooms along the way.
-              </p>
-            </div>
           </div>
         </section>
 
