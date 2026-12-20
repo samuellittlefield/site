@@ -8,16 +8,15 @@ export default function Home() {
 
   return (
     <div className="wrap">
-      <Masthead left="Vol. I · 2026 · Richmond, California" right="Public data · Energy · Civic information" />
+      <Masthead left="Understory · Vol. I · 2026 · Richmond, California" right="Public data · Energy · Civic information" />
 
       <main>
         <section className="intro" aria-label="Introduction">
           <div>
-            <h1 className="display">Sometimes building something is the best way to learn about it.</h1>
+            <h1 className="display">What grows under the canopy.</h1>
             <p className="lede">
-              Each of these started as a question public data could answer, and often someone had answered it
-              already. I built my own version anyway. Sometimes that turned up something new. Other times the
-              building was the point.
+              The grid, a power bill, an election, a bike route. Under each one is a layer of public records most
+              people never read. These projects are what I grew there.
             </p>
           </div>
           <nav className="toc" aria-label="Contents">
