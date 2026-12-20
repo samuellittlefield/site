@@ -94,8 +94,6 @@ export const projects: Project[] = [
     title: 'Rutabaga',
     field: 'Cycling',
     tempo: 'steady',
-    plateQuote: 'Know the real climbs before you ride.',
-    plateLabel: 'Live · rutabaga.samuellittlefield.com',
     lead: {
       kicker: 'Route data you can trust',
       stat: {
@@ -123,6 +121,11 @@ export const projects: Project[] = [
       { label: 'Status', value: 'Live ↗', href: 'https://rutabaga.samuellittlefield.com/' },
     ],
     links: [{ label: 'Try it', href: 'https://rutabaga.samuellittlefield.com/' }],
+    image: {
+      src: '/work/rutabaga.jpg',
+      alt: 'Rutabaga route check: climbing, distance, high point and steepest pitch, a Briones closure check, and an elevation profile with steep pitches marked',
+      caption: 'The route check on the built-in example ride, with every pitch of 10% or more marked.',
+    },
     sections: [
       {
         id: 'why',
